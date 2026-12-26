@@ -51,6 +51,10 @@ function open(question) {
   card.value = { ...question, options: shuffle(question.options) }
 }
 
+function openRandom() {
+  open(shuffle(category.value.questions.filter((q) => !played.value.includes(q.number)))[0])
+}
+
 // Een kaart telt pas als gespeeld zodra het antwoord gezien is.
 function toggleAnswer() {
   showAnswer.value = !showAnswer.value
@@ -106,6 +110,9 @@ function reset() {
         <p>{{ allPlayed ? 'Alle kaarten zijn gespeeld.' : 'Welk nummer wordt het?' }}</p>
       </header>
       <ul class="grid numbers">
+        <li v-if="!allPlayed" :style="{ '--i': 0 }">
+          <button class="card number random" aria-label="Willekeurige vraag" @click="openRandom">?</button>
+        </li>
         <li v-for="(q, i) in category.questions" :key="q.number" :style="{ '--i': i }">
           <button
             class="card number"
