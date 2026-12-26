@@ -150,7 +150,7 @@ const data = [
     [307, 'Angkor Wat (tempel)', 'In welk land ligt de tempel Angkor Wat?', 'Cambodja', 'Thailand', 'Laos', 'Vietnam'],
     [308, 'Nederland', 'Aan hoeveel landen grenst Nederland in Europa over land?', 'Twee', 'Eén', 'Drie', 'Vier'],
     [309, 'Beringstraat', 'Welke zeestraat ligt tussen Azië en Noord-Amerika?', 'Beringstraat', 'Straat van Malakka', 'Straat van Hormuz', 'Straat Magellaan'],
-    [310, 'Oeral (gebergte)', 'Welk gebergte geldt als grens tussen Europa en Azië?', 'Oeral', 'Karpaten', 'Altaj', 'Hindoekoesj'],
+    [310, 'Oeralgebergte', 'Welk gebergte geldt als grens tussen Europa en Azië?', 'Oeral', 'Karpaten', 'Altaj', 'Hindoekoesj'],
     [311, 'ABC-eilanden (Antillen)', 'Welk eiland is een van de ABC-eilanden?', 'Bonaire', 'Saba', 'Sint Maarten', 'Sint Eustatius'],
     [312, 'Donau', 'Door of langs hoeveel landen stroomt de Donau?', 'Tien', 'Vijf', 'Zeven', 'Veertien'],
   ]],
