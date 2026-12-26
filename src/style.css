@@ -89,6 +89,8 @@ button.card:active { transform: scale(0.96); }
   text-decoration: line-through;
 }
 
+.number.random { background: var(--ink); color: var(--c); font-size: 2.6rem; }
+
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: 1.25rem; }
 .link {
   min-height: 2.75rem;
