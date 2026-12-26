@@ -176,6 +176,15 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 }
 .reveal:focus-visible { outline-color: var(--ink); }
 
+.source {
+  display: block;
+  padding: 0.85rem 0.8rem 0.5rem;
+  color: var(--ink);
+  text-align: center;
+  text-underline-offset: 0.2em;
+}
+.source:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
+
 @keyframes deal {
   from { opacity: 0; transform: translateY(1.5rem) rotate(3deg); }
 }

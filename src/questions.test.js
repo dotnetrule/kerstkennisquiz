@@ -10,5 +10,6 @@ test('elke vraag is geldige multiple choice met een uniek, doorlopend nummer', (
   for (const q of all) {
     assert.equal(new Set(q.options).size, 4, `vraag ${q.number}: 4 verschillende opties`)
     assert.ok(q.options.every(Boolean) && q.options.includes(q.answer), `vraag ${q.number}`)
+    assert.match(q.source.url, /^https:\/\/(nl\.wikipedia|en\.wikipedia|en\.wiktionary)\.org\/wiki\/.+/)
   }
 })
