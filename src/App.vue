@@ -30,7 +30,8 @@ watch(played, (value) => {
 watch([category, card], async () => {
   await nextTick()
   window.scrollTo(0, 0)
-  heading.value?.focus()
+  document.querySelector('.strip [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' })
+  heading.value?.focus({ preventScroll: true })
 })
 
 const left = (c) => c.questions.filter((q) => !played.value.includes(q.number)).length
@@ -45,9 +46,16 @@ function shuffle(list) {
 }
 
 function open(question) {
+  if (question.number === card.value?.number) return
   showAnswer.value = false
   card.value = { ...question, options: shuffle(question.options) }
-  if (!played.value.includes(question.number)) played.value = [...played.value, question.number]
+}
+
+// Een kaart telt pas als gespeeld zodra het antwoord gezien is.
+function toggleAnswer() {
+  showAnswer.value = !showAnswer.value
+  const { number } = card.value
+  if (!played.value.includes(number)) played.value = [...played.value, number]
 }
 
 function toCategories() {
@@ -83,7 +91,16 @@ function reset() {
     </section>
 
     <section v-else-if="!card">
-      <button class="link" @click="toCategories">← Thema's</button>
+      <div class="bar">
+        <button class="home" aria-label="Naar de thema's" @click="toCategories">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2.5" fill="#8fc96b" />
+            <rect x="13" y="2" width="9" height="9" rx="2.5" fill="#f0845a" />
+            <rect x="2" y="13" width="9" height="9" rx="2.5" fill="#f5dd58" />
+            <rect x="13" y="13" width="9" height="9" rx="2.5" fill="#83b5e8" />
+          </svg>
+        </button>
+      </div>
       <header>
         <h1 ref="heading" tabindex="-1">{{ category.name }}</h1>
         <p>{{ allPlayed ? 'Alle kaarten zijn gespeeld.' : 'Welk nummer wordt het?' }}</p>
@@ -103,7 +120,29 @@ function reset() {
     </section>
 
     <section v-else class="play">
-      <article class="card question">
+      <div class="bar">
+        <button class="home" aria-label="Naar de thema's" @click="toCategories">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2.5" fill="#8fc96b" />
+            <rect x="13" y="2" width="9" height="9" rx="2.5" fill="#f0845a" />
+            <rect x="2" y="13" width="9" height="9" rx="2.5" fill="#f5dd58" />
+            <rect x="13" y="13" width="9" height="9" rx="2.5" fill="#83b5e8" />
+          </svg>
+        </button>
+        <nav class="strip" aria-label="Andere vraag in dit thema">
+          <button
+            v-for="q in category.questions"
+            :key="q.number"
+            :class="{ played: played.includes(q.number) }"
+            :aria-current="q.number === card.number || null"
+            :aria-label="`Vraag ${q.number}${played.includes(q.number) ? ', al gespeeld' : ''}`"
+            @click="open(q)"
+          >
+            {{ q.number }}
+          </button>
+        </nav>
+      </div>
+      <article :key="card.number" class="card question">
         <div class="top">
           <span class="badge" aria-hidden="true">{{ category.letter }}</span>
           <span>{{ category.name }}</span>
@@ -117,14 +156,10 @@ function reset() {
             <em v-if="showAnswer && option === card.answer">juist</em>
           </li>
         </ol>
-        <button class="reveal" @click="showAnswer = !showAnswer">
+        <button class="reveal" @click="toggleAnswer">
           {{ showAnswer ? 'Antwoord verbergen' : 'Toon antwoord' }}
         </button>
       </article>
-      <nav>
-        <button class="action" @click="toCategories">Nieuw thema</button>
-        <button class="action quiet" @click="card = null">Zelfde thema</button>
-      </nav>
     </section>
   </main>
 </template>
