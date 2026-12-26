@@ -159,6 +159,9 @@ function reset() {
         <button class="reveal" @click="toggleAnswer">
           {{ showAnswer ? 'Antwoord verbergen' : 'Toon antwoord' }}
         </button>
+        <a v-if="showAnswer" class="source" :href="card.source.url" target="_blank" rel="noopener">
+          Controleer op {{ card.source.site }}: {{ card.source.title }}
+        </a>
       </article>
     </section>
   </main>
