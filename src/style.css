@@ -79,7 +79,7 @@ button.card:active { transform: scale(0.96); }
 .number {
   aspect-ratio: 5 / 7;
   padding: 0;
-  font: 400 1.9rem/1 'Alfa Slab One', Georgia, serif;
+  font: 400 1.6rem/1 'Alfa Slab One', Georgia, serif;
 }
 .number.played {
   border-color: #ffffff2e;
@@ -125,6 +125,18 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .question li b { min-width: 1.1em; font-weight: 400; font-family: 'Alfa Slab One', Georgia, serif; }
 .question li.correct { border-radius: 99rem; background: var(--c); font-weight: 700; }
 .question em { margin-left: auto; padding-right: 0.4rem; font-size: 1rem; }
+
+.reveal {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.reveal:focus-visible { outline-color: var(--ink); }
 
 nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .action {
