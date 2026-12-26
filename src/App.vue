@@ -5,6 +5,7 @@ import { categories } from './questions.js'
 const STORAGE_KEY = 'kerstquiz-gespeeld'
 const category = ref(null)
 const card = ref(null)
+const showAnswer = ref(false)
 const played = ref(load())
 const heading = ref(null)
 
@@ -44,6 +45,7 @@ function shuffle(list) {
 }
 
 function open(question) {
+  showAnswer.value = false
   card.value = { ...question, options: shuffle(question.options) }
   if (!played.value.includes(question.number)) played.value = [...played.value, question.number]
 }
@@ -109,12 +111,15 @@ function reset() {
         </div>
         <h1 ref="heading" tabindex="-1">{{ card.text }}</h1>
         <ol>
-          <li v-for="(option, i) in card.options" :key="option" :class="{ correct: option === card.answer }">
+          <li v-for="(option, i) in card.options" :key="option" :class="{ correct: showAnswer && option === card.answer }">
             <b>{{ 'ABCD'[i] }}</b>
             <span>{{ option }}</span>
-            <em v-if="option === card.answer">juist</em>
+            <em v-if="showAnswer && option === card.answer">juist</em>
           </li>
         </ol>
+        <button class="reveal" @click="showAnswer = !showAnswer">
+          {{ showAnswer ? 'Antwoord verbergen' : 'Toon antwoord' }}
+        </button>
       </article>
       <nav>
         <button class="action" @click="toCategories">Nieuw thema</button>

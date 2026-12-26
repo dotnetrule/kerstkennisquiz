@@ -1,7 +1,7 @@
 # kerstkennisquiz
 
 Quizkaarten voor een quizmaster: de speler kiest een thema en een nummer, jij leest de vraag voor.
-Het juiste antwoord staat gemarkeerd op de kaart, dus laat het scherm niet zien.
+Met 'Toon antwoord' markeer je het juiste antwoord op de kaart; 'Antwoord verbergen' haalt de markering weer weg.
 
 ```sh
 npm install
