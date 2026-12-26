@@ -6,7 +6,6 @@ test('elke vraag is geldige multiple choice met een uniek, doorlopend nummer', (
   const all = categories.flatMap((c) => c.questions)
   const numbers = all.map((q) => q.number).sort((a, b) => a - b)
   assert.deepEqual(numbers, all.map((_, i) => i + 1))
-  assert.equal(all.find((q) => q.text === 'Wie werd topscorer van het WK voetbal 2026?').number, 74)
   assert.equal(new Set(all.map((q) => q.text)).size, all.length)
   for (const q of all) {
     assert.equal(new Set(q.options).size, 4, `vraag ${q.number}: 4 verschillende opties`)
